@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alfikra Mart - E-Commerce Produk Digital</title>
+    
+    <!-- Midtrans Snap.js Sandbox -->
+    <!-- KONFIGURASI DEVELOPER: Ganti data-client-key dengan Client Key dari Dashboard Midtrans Sandbox Anda -->
+    <script type="text/javascript" src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="Mid-client-k6_8vEtkPdTWbsqG"></script>
+    
+    <style>
+        /* --- DESIGN SYSTEM & VARIABLES --- */
+        :root {
+            --bg-color: #090d16;
+            --card-bg: #121826;
+            --card-hover: #1a2336;
+            --primary: #8b5cf6; /* Ungu Modern */
+            --primary-hover: #7c3aed;
+            --primary-glow: rgba(139, 92, 246, 0.25);
+            --secondary: #4b5563; /* Abu-abu */
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #1f293d;
+            --success: #10b981;
+            --radius: 16px;
+            --transition: all 0.3s ease;
+            --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        /* --- BASE STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 14px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: var(--text-muted);
+            transform: translateY(-2px);
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(9, 13, 22, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding-top: 160px;
+            padding-bottom: 100px;
+            background: radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, #a78bfa, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            max-width: 520px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-mockup {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mockup-wrapper {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 50px var(--primary-glow);
+            transition: var(--transition);
+        }
+
+        .mockup-wrapper:hover {
+            transform: scale(1.02);
+        }
+
+        .mockup-img {
+            border-radius: 16px;
+            background-color: #1f293d;
+            object-fit: cover;
+            width: 100%;
+            height: 350px;
+        }
+
+        /* --- WHY CHOOSE US SECTION --- */
+        .features {
+            background-color: rgba(18, 24, 38, 0.4);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 32px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            background-color: var(--card-hover);
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(139, 92, 246, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            color: var(--primary);
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- PRODUCTS SECTION --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 12px 30px rgba(139, 92, 246, 0.15);
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            background-color: #1f293d;
+            height: 200px;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .product-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* --- INTERACTIVE CHECKOUT MODAL --- */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(5, 7, 12, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 480px;
+            padding: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: #ffffff;
+        }
+
+        .modal-header {
+            margin-bottom: 24px;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .modal-header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            background-color: rgba(9, 13, 22, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: #ffffff;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+
+        .form-control[readonly] {
+            background-color: rgba(255, 255, 255, 0.03);
+            color: #a78bfa;
+            font-weight: 700;
+            cursor: not-allowed;
+        }
+
+        .summary-box {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px dashed var(--border-color);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+        }
+
+        .summary-item .label {
+            color: var(--text-muted);
+        }
+
+        .summary-item .val {
+            font-weight: 700;
+        }
+
+        /* Loading Spinner Animation */
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #ffffff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .btn-pay.loading .spinner {
+            display: block;
+        }
+
+        .btn-pay.loading .btn-text {
+            display: none;
+        }
+
+        /* --- FAQ SECTION --- */
+        .faq {
+            background-color: rgba(18, 24, 38, 0.4);
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-question {
+            padding: 24px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .faq-icon {
+            transition: var(--transition);
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .faq-answer {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0, 1, 0, 1);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .faq-item.active {
+            border-color: rgba(139, 92, 246, 0.3);
+            background-color: var(--card-hover);
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 24px 24px 24px;
+            max-height: 1000px;
+            transition: all 0.3s cubic-bezier(1, 0, 1, 0);
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            background-color: #060911;
+            text-align: center;
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .footer-legal {
+            font-size: 0.8rem !important;
+            color: #4b5563 !important;
+        }
+
+        /* --- RESPONSIVENESS --- */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-content p {
+                margin: 0 auto 36px auto;
+            }
+            .hero-cta {
+                justify-content: center;
+            }
+            .mockup-img {
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: flex;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--bg-color);
+                flex-direction: column;
+                padding: 40px 24px;
+                gap: 24px;
+                transition: var(--transition);
+                border-top: 1px solid var(--border-color);
+                align-items: flex-start;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-toggle.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            .nav-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .nav-toggle.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. NAVBAR SECTION -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                Alfikra<span>Mart</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#produk" class="nav-link">Produk</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+                <li><a href="#kontak" class="nav-link">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Akses Premium Ke <span>Produk Digital</span> Terbaik Dunia Kuliner</h1>
+                <p>Tingkatkan skill, pengetahuan, dan bisnis Anda dengan modul e-book, resep premium, serta aset grafis siap pakai tanpa batas.</p>
+                <div class="hero-cta">
+                    <a href="#produk" class="btn btn-primary">Lihat Produk</a>
+                    <a href="#produk" class="btn btn-secondary">Beli Sekarang</a>
+                </div>
+            </div>
+            <div class="hero-mockup">
+                <div class="mockup-wrapper">
+                    <!-- Menggunakan placeholder sesuai instruksi -->
+                    <img src="https://placehold.net/default.png" alt="Digital Product Mockup" class="mockup-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400' style='background:%231e293b'><text x='50%27 y='50%27 fill='%2364748b' font-family='sans-serif' font-weight='bold' font-size='24' text-anchor='middle'>Mockup Produk Digital</text></svg>'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. MENGAPA MEMILIH KAMI SECTION -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Mengapa Memilih Kami</h2>
+                <p>Platform andalan untuk mendapatkan produk digital kuliner berkualitas tinggi secara instan.</p>
+            </div>
+            <div class="features-grid">
+                <!-- Card 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                    <h3>Produk Digital Berkualitas</h3>
+                    <p>Seluruh aset, e-book, dan resep disusun oleh praktisi ahli industri kuliner nasional.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                    </div>
+                    <h3>Sekali Beli, Akses Selamanya</h3>
+                    <p>Tidak ada biaya langganan bulanan. Unduh dan pelajari kembali materi kapan saja sesuka Anda.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h3>Cocok untuk Pemula</h3>
+                    <p>Dilengkapi panduan step-by-step yang sangat mudah dipahami bahkan tanpa keahlian dasar.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <h3>Hemat & Ramah Lingkungan</h3>
+                    <p>Paperless! Tanpa biaya pengiriman fisik dan instan terkirim begitu pembayaran selesai.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PRODUK SECTION -->
+    <section id="produk" class="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Katalog Produk Pilihan</h2>
+                <p>Pilih produk digital berkualitas kami untuk mendukung akselerasi bisnis kuliner Anda.</p>
+            </div>
+            <div class="products-grid">
+                <!-- Produk 1: Kopi -->
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://placehold.net/default.png" alt="Premium Coffee Guide" class="product-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='250' style='background:%231e293b'><text x='50%27 y='50%27 fill='%238b5cf6' font-family='sans-serif' font-weight='bold' font-size='18' text-anchor='middle'>E-Book Bisnis Kopi</text></svg>'">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">E-Book: Masterclass Formula Bisnis Kopi</h3>
+                        <p class="product-desc">Panduan komprehensif racikan kopi modern, kalkulasi HPP, strategi marketing coffee shop, hingga SOP barista operasional.</p>
+                        <div class="product-footer">
+                            <div class="product-price">Rp 75.000</div>
+                            <button class="btn btn-primary" onclick="openCheckout('PROD-001', 'E-Book Masterclass Formula Bisnis Kopi', 75000)">Beli</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produk 2: Keripik -->
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://placehold.net/default.png" alt="Crispy Chips Strategy" class="product-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='250' style='background:%231e293b'><text x='50%27 y='50%27 fill='%238b5cf6' font-family='sans-serif' font-weight='bold' font-size='18' text-anchor='middle'>Video Kursus Keripik</text></svg>'">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Video Kursus: Rahasia Keripik Renyah Abadi</h3>
+                        <p class="product-desc">Tutorial video berdurasi 3 jam membongkar teknik pemotongan, formula bumbu rahasia tahan lama tanpa pengawet kimia.</p>
+                        <div class="product-footer">
+                            <div class="product-price">Rp 99.000</div>
+                            <button class="btn btn-primary" onclick="openCheckout('PROD-002', 'Video Kursus Rahasia Keripik Renyah Abadi', 99000)">Beli</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produk 3: Aset Grafis Kuliner (Pelengkap agar 3 Card) -->
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://placehold.net/default.png" alt="Culinary Graphic Kit" class="product-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='250' style='background:%231e293b'><text x='50%27 y='50%27 fill='%238b5cf6' font-family='sans-serif' font-weight='bold' font-size='18' text-anchor='middle'>Template Branding Kuliner</text></svg>'">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Mega Pack Template Canva Branding Kuliner</h3>
+                        <p class="product-desc">Ratusan template siap pakai untuk feeds Instagram, menu digital, banner promosi, dan desain kemasan produk Anda.</p>
+                        <div class="product-footer">
+                            <div class="product-price">Rp 50.000</div>
+                            <button class="btn btn-primary" onclick="openCheckout('PROD-003', 'Mega Pack Template Canva Branding Kuliner', 50000)">Beli</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CTA CHECKOUT MODAL INTERAKTIF -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCheckout()">&times;</button>
+            <div class="modal-header">
+                <h3>Formulir Checkout</h3>
+                <p>Selesaikan pembayaran untuk mengamankan link unduhan produk Anda</p>
+            </div>
+            
+            <form id="checkoutForm">
+                <!-- Hidden fields required by user prompt rules -->
+                <input type="hidden" id="orderId" name="order_id">
+                <input type="hidden" id="grossAmount" name="gross_amount">
+                
+                <div class="summary-box">
+                    <div class="summary-item" style="margin-bottom: 8px;">
+                        <span class="label">Produk:</span>
+                        <span class="val" id="displayProdName">-</span>
+                    </div>
+                    <div class="summary-item" style="margin-bottom: 8px;">
+                        <span class="label">Order ID:</span>
+                        <span class="val" id="displayOrderId" style="font-family: monospace; color: var(--text-muted);">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Total Harga:</span>
+                        <span class="val" id="displayPrice" style="color: var(--primary);">-</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Alamat Email Aktif</label>
+                    <input type="email" id="email" class="form-control" placeholder="nama@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phone">Nomor HP / WhatsApp</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="08123456789" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-pay" id="btnPayNow" style="width: 100%; height: 48px; margin-top: 10px;">
+                    <span class="btn-text">Bayar Sekarang</span>
+                    <div class="spinner"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 7. SECTION FAQ -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Pertanyaan Umum (FAQ)</h2>
+                <p>Menjawab ragu Anda sebelum memulai langkah sukses bersama kami.</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Bagaimana cara saya menerima produk setelah membayar?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Setelah pembayaran Anda berhasil terverifikasi oleh sistem Midtrans otomatis, tautan unduhan akses produk digital akan dikirimkan langsung ke alamat email yang Anda masukkan saat checkout. Anda juga bisa mengunduhnya langsung di halaman sukses.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Apakah produk digital ini bisa diakses selamanya?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Ya, betul sekali. Konsep produk kami adalah Life-time Access. Anda hanya perlu mengeluarkan satu kali investasi biaya di awal tanpa beban biaya berlangganan berkala apapun di kemudian hari.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Metode pembayaran apa saja yang didukung?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Melalui integrasi gerbang pembayaran Midtrans Sandbox ini, kami menerima berbagai macam metode pembayaran populer meliputi QRIS, GoPay, ShopeePay, Virtual Account Bank (BCA, Mandiri, BNI, BRI), serta jaringan minimarket Alfamart / Indomaret.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER SECTION -->
+    <footer class="footer" id="kontak">
+        <div class="container">
+            <p>&copy; 2026 Alfikra Mart. All Rights Reserved. Desain oleh UI/UX Professional.</p>
+            <p class="footer-legal">Pemberitahuan Hukum: Seluruh produk berlisensi edukasi personal. Dilarang mendistribusikan ulang tanpa izin tertulis resmi dari Alfikra Mart. Integrasi sistem pembayaran ini berjalan penuh di jaringan Sandbox (Simulasi Uji Coba).</p>
+        </div>
+    </footer>
+
+    <!-- --- JAVASCRIPT LOGIC --- -->
+    <script>
+        // --- MOBILE NAV TOGGLE ---
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+                
+                // Active Class Management
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // --- FAQ ACCORDION LOGIC ---
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(i => i.classList.remove('active'));
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // --- CHECKOUT MODAL INTERACTION ---
+        const modal = document.getElementById('checkoutModal');
+        let currentProduct = { id: '', name: '', price: 0 };
+
+        function openCheckout(id, name, price) {
+            // Generate Order ID Otomatis: DE- + timestamp
+            const timestamp = Date.now();
+            const orderId = `DE-${timestamp}`;
+            
+            currentProduct = { id, name, price };
+            
+            // Populate value ke Form Input & Display Element
+            document.getElementById('orderId').value = orderId;
+            document.getElementById('grossAmount').value = price;
+            
+            document.getElementById('displayProdName').innerText = name;
+            document.getElementById('displayOrderId').innerText = orderId;
+            document.getElementById('displayPrice').innerText = `Rp ${price.toLocaleString('id-ID')}`;
+            
+            // Aktifkan Tampilan Modal Pop-up
+            modal.classList.add('active');
+        }
+
+        function closeCheckout() {
+            modal.classList.remove('active');
+            document.getElementById('checkoutForm').reset();
+            setLoading(false);
+        }
+
+        // Close modal when clicking outside content area
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeCheckout();
+        });
+
+        function setLoading(isLoading) {
+            const btnPayNow = document.getElementById('btnPayNow');
+            if (isLoading) {
+                btnPayNow.classList.add('loading');
+                btnPayNow.disabled = true;
+            } else {
+                btnPayNow.classList.remove('loading');
+                btnPayNow.disabled = false;
+            }
+        }
+
+        // --- 6. INTEGRASI MIDTRANS SANDBOX (FRONTEND-ONLY VIA PROXY) ---
+        
+        /* =========================================
+           KONFIGURASI PENTING UNTUK DEVELOPER:
+           =========================================
+           Masukkan Server Key Sandbox Anda di bawah ini.
+           Pastikan Server Key ini diakhiri dengan tanda titik dua (:) saat di-encode ke Base64,
+           namun btoa() menangani hal tersebut secara dinamis.
+        */
+        const MIDTRANS_SERVER_KEY = "Mid-server-tCCFZ7wkdPi9GxT_5LPwSgGH"; 
+
+        document.getElementById('checkoutForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            setLoading(true);
+
+            const order_id = document.getElementById('orderId').value;
+            const gross_amount = parseInt(document.getElementById('grossAmount').value);
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+
+            // Membangun Payload Transaksi sesuai format parameter API Midtrans Snap
+            const transactionPayload = {
+                transaction_details: {
+                    order_id: order_id,
+                    gross_amount: gross_amount
+                },
+                item_details: [
+                    {
+                        id: currentProduct.id,
+                        price: gross_amount,
+                        quantity: 1,
+                        name: currentProduct.name.substring(0, 50) // Batasi panjang karakter nama agar valid
+                    }
+                ],
+                customer_details: {
+                    email: email,
+                    phone: phone
+                }
+            };
+
+            // Menggunakan CORS Proxy dan Endpoint asli Midtrans Sandbox (Tanpa encodeURIComponent sesuai aturan)
+            const proxyUrl = "https://corsproxy.io/";
+            const midtransEndpoint = "https://app.sandbox.midtrans.com/snap/v1/transactions";
+            const targetUrl = proxyUrl + midtransEndpoint;
+
+            try {
+                // Generate Authorization Header Token menggunakan btoa() bawaan browser
+                const authHeader = "Basic " + btoa(MIDTRANS_SERVER_KEY + ":");
+
+                const response = await fetch(targetUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'Authorization': authHeader
+                    },
+                    body: JSON.stringify(transactionPayload)
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`HTTP Error status: ${response.status} - ${errorText}`);
+                }
+
+                const resultJson = await response.json();
+                
+                // Ambil token dari respons objek Midtrans
+                if (resultJson && resultJson.token) {
+                    closeCheckout(); // Tutup form modal checkout
+                    
+                    // Panggil library bawaan snap untuk memicu overlay pembayaran asli Midtrans
+                    window.snap.pay(resultJson.token, {
+                        onSuccess: function(result) {
+                            alert("Pembayaran Berhasil! Terima kasih telah berbelanja.");
+                            console.log('Midtrans Success:', result);
+                        },
+                        onPending: function(result) {
+                            alert("Menunggu Pembayaran Anda.");
+                            console.log('Midtrans Pending:', result);
+                        },
+                        onError: function(result) {
+                            alert("Pembayaran Gagal! Silakan coba lagi.");
+                            console.log('Midtrans Error:', result);
+                        },
+                        onClose: function() {
+                            alert('Anda menutup popup pembayaran sebelum menyelesaikan transaksi.');
+                        }
+                    });
+                } else {
+                    throw new Error("Token transaksi tidak ditemukan dalam respons API.");
+                }
+
+            } catch (error) {
+                console.error('Proses checkout Midtrans gagal:', error);
+                alert(`Gagal memproses transaksi ke Midtrans.
+Detail Error: ${error.message}
+
+Catatan: Pastikan Anda sudah mengganti MIDTRANS_SERVER_KEY dengan key valid Anda di dalam script.`);
+            } finally {
+                setLoading(false);
+            }
+        });
+    </script>
+</body>
+</html>

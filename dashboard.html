@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Penjual - Alfikra Mart</title>
+    
+    <!-- Load Chart.js dari CDN resmi secara langsung -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        /* --- DESIGN SYSTEM & VARIABLES --- */
+        :root {
+            --bg-color: #090d16;
+            --card-bg: #121826;
+            --card-hover: #1a2336;
+            --primary: #8b5cf6; /* Ungu Modern */
+            --primary-hover: #7c3aed;
+            --primary-glow: rgba(139, 92, 246, 0.15);
+            --secondary: #4b5563; /* Abu-abu */
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #1f293d;
+            --success: #10b981;
+            --success-bg: rgba(16, 185, 129, 0.1);
+            --warning: #f59e0b;
+            --warning-bg: rgba(245, 158, 11, 0.1);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            
+            --sidebar-width: 260px;
+            --topbar-height: 70px;
+        }
+
+        /* --- BASE STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            overflow-x: hidden;
+            display: block;
+        }
+
+        /* --- APP LAYOUT CONTAINER --- */
+        .app-container {
+            display: block;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: var(--card-bg);
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-brand {
+            height: var(--topbar-height);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ffffff;
+            gap: 8px;
+        }
+
+        .sidebar-brand span {
+            color: var(--primary);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-grow: 1;
+        }
+
+        .menu-item a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .menu-item a:hover {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .menu-item.active a {
+            color: #ffffff;
+            background-color: var(--primary);
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .menu-item svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        /* --- MAIN CONTENT OVERVIEW --- */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding-top: var(--topbar-height);
+            min-height: 100vh;
+            transition: var(--transition);
+            display: block;
+        }
+
+        /* --- TOP BAR --- */
+        .topbar {
+            height: var(--topbar-height);
+            background-color: rgba(9, 13, 22, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: var(--sidebar-width);
+            z-index: 90;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            transition: var(--transition);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .menu-toggle-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: none; /* Hanya muncul di mobile */
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .menu-toggle-btn:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .page-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a78bfa, var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #ffffff;
+            font-size: 0.9rem;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .logout-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .logout-btn:hover {
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.4);
+            background-color: rgba(239, 68, 68, 0.05);
+        }
+
+        /* --- CONTENT BODY --- */
+        .content-body {
+            padding: 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* --- STATS CARDS GRID --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .stat-info p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .stat-icon-box {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(139, 92, 246, 0.08);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        /* --- CHARTS GRID --- */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .chart-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-title-container {
+            margin-bottom: 16px;
+        }
+
+        .chart-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .chart-caption {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .chart-container {
+            position: relative;
+            flex-grow: 1;
+            min-height: 260px;
+            width: 100%;
+        }
+
+        /* --- TABLE AREA --- */
+        .table-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 24px;
+            overflow: hidden;
+        }
+
+        .table-header-area {
+            margin-bottom: 20px;
+        }
+
+        .table-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .data-table th {
+            padding: 14px 16px;
+            color: var(--text-muted);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+            background-color: rgba(255, 255, 255, 0.01);
+        }
+
+        .data-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:hover td {
+            background-color: rgba(255, 255, 255, 0.01);
+        }
+
+        .order-id-txt {
+            font-family: monospace;
+            font-weight: 600;
+            color: #a78bfa;
+        }
+
+        /* Status Badge system */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background-color: var(--success-bg);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background-color: var(--warning-bg);
+            color: var(--warning);
+        }
+
+        /* --- RESPONSIVENESS AND MOBILE COLLAPSIBLE --- */
+        @media (max-width: 1024px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                left: calc(-1 * var(--sidebar-width));
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .topbar {
+                left: 0;
+                padding: 0 16px;
+            }
+
+            .menu-toggle-btn {
+                display: flex;
+            }
+
+            .content-body {
+                padding: 16px;
+            }
+
+            /* Saat sidebar aktif/terbuka di mobile via javascript */
+            body.sidebar-open .sidebar {
+                left: 0;
+            }
+
+            body.sidebar-open .sidebar-overlay {
+                display: block;
+            }
+        }
+
+        /* Overlay gelap saat sidebar muncul di layar sentuh */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 95;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Overlay Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-container">
+        
+        <!-- 1. SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                Alfikra<span>Mart</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item active">
+                    <a href="#dashboard">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                        Dashboard
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#produk">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l-7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        Produk
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#transaksi">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                        Transaksi
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#laporan">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        Laporan
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#pengaturan">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                        Pengaturan
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- MAIN LAYOUT AREA -->
+        <main class="main-content">
+            
+            <!-- 2. TOP BAR -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="Buka Menu">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                    <h2 class="page-title">Ikhtisar Penjualan</h2>
+                </div>
+                <div class="topbar-right">
+                    <div class="user-profile">
+                        <div class="user-avatar">AN</div>
+                        <span class="user-name">Ahmad Nurfaza</span>
+                    </div>
+                    <button class="logout-btn" onclick="alert('Aksi Logout Berhasil (Dummy)')">Logout</button>
+                </div>
+            </header>
+
+            <!-- 3. KONTEN UTAMA -->
+            <div class="content-body">
+                
+                <!-- Ringkasan dalam bentuk card -->
+                <div class="stats-grid">
+                    <!-- Card 1 -->
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <p>Total Penjualan</p>
+                            <div class="stat-value">Rp 14.350.000</div>
+                        </div>
+                        <div class="stat-icon-box">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="12" x2="12" y2="12.01"></line><path d="M20.42 4.58a10 10 0 1 1-14.84 0l1.42 1.42a8 8 0 1 0 12 0Z"></path><path d="M12 2v10"></path></svg>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <p>Total Transaksi</p>
+                            <div class="stat-value">178 <span style="font-size: 1rem; color: var(--text-muted); font-weight: normal;">Order</span></div>
+                        </div>
+                        <div class="stat-icon-box">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <p>Produk Terjual</p>
+                            <div class="stat-value">214 <span style="font-size: 1rem; color: var(--text-muted); font-weight: normal;">Item</span></div>
+                        </div>
+                        <div class="stat-icon-box">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l-7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73z"></path><polyline points="4.63 14.54 12 10.44 19.37 14.54"></polyline><polyline points="12 22.08 12 10.44"></polyline></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. CHART RINGKASAN -->
+                <div class="charts-grid">
+                    <!-- Chart 1 Bulan Terakhir -->
+                    <div class="chart-card">
+                        <div class="chart-title-container">
+                            <h3 class="chart-title">Grafik Tren Penjualan</h3>
+                            <span class="chart-caption">Akumulasi pendapatan mingguan dalam periode 1 bulan terakhir</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="monthlyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 1 Minggu Terakhir -->
+                    <div class="chart-card">
+                        <div class="chart-title-container">
+                            <h3 class="chart-title">Aktivitas Transaksi Harian</h3>
+                            <span class="chart-caption">Rincian performa penjualan real-time dalam 1 minggu terakhir</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="weeklyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. TABEL TRANSAKSI -->
+                <div class="table-card">
+                    <div class="table-header-area">
+                        <h3 class="table-title">Riwayat Transaksi Terbaru</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Produk</th>
+                                    <th>Email</th>
+                                    <th>Nomor HP</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="order-id-txt">DE-1715603415001</span></td>
+                                    <td>E-Book: Masterclass Formula Bisnis Kopi</td>
+                                    <td>budi.sutopo@gmail.com</td>
+                                    <td>081234567890</td>
+                                    <td><span class="badge badge-success">Selesai</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="order-id-txt">DE-1715603429210</span></td>
+                                    <td>Video Kursus: Rahasia Keripik Renyah Abadi</td>
+                                    <td>clara.sinta@yahoo.com</td>
+                                    <td>085788991234</td>
+                                    <td><span class="badge badge-success">Selesai</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="order-id-txt">DE-1715603451873</span></td>
+                                    <td>E-Book: Masterclass Formula Bisnis Kopi</td>
+                                    <td>dewan.kuliner@outlook.com</td>
+                                    <td>082199887766</td>
+                                    <td><span class="badge badge-warning">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="order-id-txt">DE-1715603482110</span></td>
+                                    <td>Mega Pack Template Canva Branding Kuliner</td>
+                                    <td>fandi.lesmana@gmail.com</td>
+                                    <td>081344556677</td>
+                                    <td><span class="badge badge-success">Selesai</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="order-id-txt">DE-1715603504392</span></td>
+                                    <td>Video Kursus: Rahasia Keripik Renyah Abadi</td>
+                                    <td>gita.permata@gmail.com</td>
+                                    <td>089611223344</td>
+                                    <td><span class="badge badge-success">Selesai</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- --- JAVASCRIPT LOGIC --- -->
+    <script>
+        // --- MOBILE SIDEBAR COLLAPSIBLE LOGIC ---
+        const menuToggleBtn = document.getElementById('menuToggleBtn');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const body = document.body;
+
+        function toggleSidebar() {
+            body.classList.toggle('sidebar-open');
+        }
+
+        menuToggleBtn.addEventListener('click', toggleSidebar);
+        sidebarOverlay.addEventListener('click', toggleSidebar);
+
+        // Menutup sidebar otomatis saat menu diklik di perangkat mobile
+        const menuLinks = document.querySelectorAll('.menu-item a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                body.classList.remove('sidebar-open');
+                
+                // Demo perpindahan active menu kelas visual
+                menuLinks.forEach(l => l.parentElement.classList.remove('active'));
+                link.parentElement.classList.add('active');
+            });
+        });
+
+        // --- CHARTS INITIALIZATION (CHART.JS VANIILA INTEGRATION) ---
+        
+        // Atur global font color untuk mencocokkan dengan tema gelap minimalis kita
+        Chart.defaults.color = '#9ca3af';
+        Chart.defaults.font.family = 'system-ui, -apple-system, sans-serif';
+
+        // 1. Chart Penjualan 1 Bulan Terakhir (Line Chart)
+        const ctxMonthly = document.getElementById('monthlyChart').getContext('2d');
+        new Chart(ctxMonthly, {
+            type: 'line',
+            data: {
+                labels: ['Minggu 1', 'Minggu 2', 'Minggu 3', 'Minggu 4'],
+                datasets: [{
+                    label: 'Pendapatan (Rp)',
+                    data: [2800000, 3900000, 3100000, 4550000],
+                    borderColor: '#8b5cf6', // Warna Ungu Utama
+                    backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4, // Membuat kurva melengkung halus smooth
+                    pointBackgroundColor: '#8b5cf6',
+                    pointHoverRadius: 7
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false } // Sembunyikan legenda untuk kebersihan UX
+                },
+                scales: {
+                    x: {
+                        grid: { color: '#1f293d' }
+                    },
+                    y: {
+                        grid: { color: '#1f293d' },
+                        ticks: {
+                            callback: function(value) {
+                                return 'Rp ' + (value / 1000000) + 'M';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // 2. Chart Penjualan 1 Minggu Terakhir (Bar Chart)
+        const ctxWeekly = document.getElementById('weeklyChart').getContext('2d');
+        new Chart(ctxWeekly, {
+            type: 'bar',
+            data: {
+                labels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
+                datasets: [{
+                    label: 'Transaksi Sukses',
+                    data: [18, 24, 15, 29, 34, 42, 38],
+                    backgroundColor: '#8b5cf6',
+                    borderRadius: 6, // Sudut bar tumpul modern
+                    hoverBackgroundColor: '#7c3aed'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: {
+                        grid: { display: false }
+                    },
+                    y: {
+                        grid: { color: '#1f293d' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
